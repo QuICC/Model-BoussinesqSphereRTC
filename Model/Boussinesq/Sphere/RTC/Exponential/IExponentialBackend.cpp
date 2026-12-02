@@ -35,6 +35,8 @@
 #include "QuICC/SparseSM/Worland/Stencil/ValueD2.hpp"
 #include "DenseSM/Worland/Stencil/OrthogonalValue.hpp"
 #include "DenseSM/Worland/Stencil/OrthogonalValueD1.hpp"
+#include "DenseSM/Worland/Stencil/OrthogonalR1D1DivR1.hpp"
+#include "DenseSM/Worland/Stencil/OrthogonalValueD2.hpp"
 
 #define QUICC_USE_ORTHOGONAL_STENCIL
 
@@ -141,7 +143,8 @@ void IExponentialBackend::stencil(SparseMatrix& mat, const SpectralFieldId& fiel
          else if (bcId == Bc::Name::StressFree::id())
          {
 #ifdef QUICC_USE_ORTHOGONAL_STENCIL
-            throw std::logic_error("Orthogonal stencil for toroidal stress-free boundary not yet implemented");
+            DenseSM::Worland::Stencil::OrthogonalR1D1DivR1 bc(nN, nN - s, a, b, l, 0);
+            mat = bc.spmat();
 #else
             SparseSM::Worland::Stencil::R1D1DivR1 bc(nN, nN - s, a, b, l);
             mat = bc.mat();
@@ -168,7 +171,8 @@ void IExponentialBackend::stencil(SparseMatrix& mat, const SpectralFieldId& fiel
          else if (bcId == Bc::Name::StressFree::id())
          {
 #ifdef QUICC_USE_ORTHOGONAL_STENCIL
-            throw std::logic_error("Orthogonal stencil for poloidal stress-free boundary not yet implemented");
+            DenseSM::Worland::Stencil::OrthogonalValueD2 bc(nN, nN - s, a, b, l, 1);
+            mat = bc.spmat();
 #else
             SparseSM::Worland::Stencil::ValueD2 bc(nN, nN - s, a, b, l);
             mat = bc.mat();
