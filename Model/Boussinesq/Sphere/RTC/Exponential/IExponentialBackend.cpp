@@ -33,6 +33,7 @@
 #include "QuICC/SparseSM/Worland/Stencil/Value.hpp"
 #include "QuICC/SparseSM/Worland/Stencil/ValueD1.hpp"
 #include "QuICC/SparseSM/Worland/Stencil/ValueD2.hpp"
+#include "DenseSM/Worland/Basis/OrthoId.hpp"
 #include "DenseSM/Worland/Stencil/OrthogonalValue.hpp"
 #include "DenseSM/Worland/Stencil/OrthogonalValueD1.hpp"
 #include "DenseSM/Worland/Stencil/OrthogonalR1D1DivR1.hpp"
@@ -133,7 +134,7 @@ void IExponentialBackend::stencil(SparseMatrix& mat, const SpectralFieldId& fiel
          if (bcId == Bc::Name::NoSlip::id())
          {
 #ifdef QUICC_USE_ORTHOGONAL_STENCIL
-            DenseSM::Worland::Stencil::OrthogonalValue bc(nN, nN - s, a, b, l, 0);
+            DenseSM::Worland::Stencil::OrthogonalValue bc(nN, nN - s, a, b, l, static_cast<std::size_t>(DenseSM::Worland::Basis::OrthoId::TorSphEnergy));
             mat = bc.spmat();
 #else
             SparseSM::Worland::Stencil::Value bc(nN, nN - s, a, b, l);
@@ -143,7 +144,7 @@ void IExponentialBackend::stencil(SparseMatrix& mat, const SpectralFieldId& fiel
          else if (bcId == Bc::Name::StressFree::id())
          {
 #ifdef QUICC_USE_ORTHOGONAL_STENCIL
-            DenseSM::Worland::Stencil::OrthogonalR1D1DivR1 bc(nN, nN - s, a, b, l, 0);
+            DenseSM::Worland::Stencil::OrthogonalR1D1DivR1 bc(nN, nN - s, a, b, l, static_cast<std::size_t>(DenseSM::Worland::Basis::OrthoId::TorSphEnergy));
             mat = bc.spmat();
 #else
             SparseSM::Worland::Stencil::R1D1DivR1 bc(nN, nN - s, a, b, l);
@@ -161,7 +162,7 @@ void IExponentialBackend::stencil(SparseMatrix& mat, const SpectralFieldId& fiel
          if (bcId == Bc::Name::NoSlip::id())
          {
 #ifdef QUICC_USE_ORTHOGONAL_STENCIL
-            DenseSM::Worland::Stencil::OrthogonalValueD1 bc(nN, nN - s, a, b, l, 1);
+            DenseSM::Worland::Stencil::OrthogonalValueD1 bc(nN, nN - s, a, b, l, static_cast<std::size_t>(DenseSM::Worland::Basis::OrthoId::PolSphEnergy));
             mat = bc.spmat();
 #else
             SparseSM::Worland::Stencil::ValueD1 bc(nN, nN - s, a, b, l);
@@ -171,7 +172,7 @@ void IExponentialBackend::stencil(SparseMatrix& mat, const SpectralFieldId& fiel
          else if (bcId == Bc::Name::StressFree::id())
          {
 #ifdef QUICC_USE_ORTHOGONAL_STENCIL
-            DenseSM::Worland::Stencil::OrthogonalValueD2 bc(nN, nN - s, a, b, l, 1);
+            DenseSM::Worland::Stencil::OrthogonalValueD2 bc(nN, nN - s, a, b, l, static_cast<std::size_t>(DenseSM::Worland::Basis::OrthoId::PolSphEnergy));
             mat = bc.spmat();
 #else
             SparseSM::Worland::Stencil::ValueD2 bc(nN, nN - s, a, b, l);
@@ -189,7 +190,7 @@ void IExponentialBackend::stencil(SparseMatrix& mat, const SpectralFieldId& fiel
          if (bcId == Bc::Name::FixedTemperature::id())
          {
 #ifdef QUICC_USE_ORTHOGONAL_STENCIL
-            DenseSM::Worland::Stencil::OrthogonalValue bc(nN, nN - s, a, b, l, 2);
+            DenseSM::Worland::Stencil::OrthogonalValue bc(nN, nN - s, a, b, l, static_cast<std::size_t>(DenseSM::Worland::Basis::OrthoId::ScaSphEnergy));
             mat = bc.spmat();
 #else
             SparseSM::Worland::Stencil::Value bc(nN, nN - s, a, b, l);
